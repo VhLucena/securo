@@ -91,6 +91,7 @@ export default function WorkspaceSettingsPage() {
   const [editLocale, setEditLocale] = useState('')
   const [editJurisdiction, setEditJurisdiction] = useState('')
   const [editTimezone, setEditTimezone] = useState('')
+  const [editTrackingStart, setEditTrackingStart] = useState('')
   const [editIcon, setEditIcon] = useState(DEFAULT_WORKSPACE_ICON)
   const [editColor, setEditColor] = useState(DEFAULT_WORKSPACE_COLOR)
   const [inviteOpen, setInviteOpen] = useState(false)
@@ -100,7 +101,7 @@ export default function WorkspaceSettingsPage() {
   const [removeTarget, setRemoveTarget] = useState<WorkspaceMember | null>(null)
   const [archiveOpen, setArchiveOpen] = useState(false)
 
-  const formKey = JSON.stringify([current?.id, current?.name, current?.default_currency, current?.locale, current?.tax_jurisdiction, current?.timezone, current?.icon, current?.color])
+  const formKey = JSON.stringify([current?.id, current?.name, current?.default_currency, current?.locale, current?.tax_jurisdiction, current?.timezone, current?.tracking_start_date, current?.icon, current?.color])
   const [previousFormKey, setPreviousFormKey] = useState<string | null>(null)
   if (formKey !== previousFormKey) {
     setPreviousFormKey(formKey)
@@ -110,6 +111,7 @@ export default function WorkspaceSettingsPage() {
       setEditLocale(current.locale ?? '')
       setEditJurisdiction(current.tax_jurisdiction ?? '')
       setEditTimezone(current.timezone ?? '')
+      setEditTrackingStart(current.tracking_start_date ?? '')
       setEditIcon(current.icon ?? DEFAULT_WORKSPACE_ICON)
       setEditColor(current.color ?? DEFAULT_WORKSPACE_COLOR)
     }
@@ -166,6 +168,7 @@ export default function WorkspaceSettingsPage() {
         locale: editLocale || (null as unknown as string),
         tax_jurisdiction: editJurisdiction || null,
         timezone: editTimezone || null,
+        tracking_start_date: editTrackingStart || null,
         icon: editIcon,
         color: editColor,
       })
@@ -499,6 +502,22 @@ export default function WorkspaceSettingsPage() {
               />
               <p className="text-[11px] text-muted-foreground leading-relaxed">
                 {t('workspace.timezoneHint')}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="ws-tracking-start" className="text-[13px]">
+                Início do acompanhamento financeiro
+              </Label>
+              <Input
+                id="ws-tracking-start"
+                type="date"
+                className="h-10 rounded-lg"
+                value={editTrackingStart}
+                onChange={(e) => setEditTrackingStart(e.target.value)}
+                disabled={!canManage}
+              />
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Transações anteriores ficam preservadas no histórico, mas não entram no acompanhamento padrão.
               </p>
             </div>
           </div>

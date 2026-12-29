@@ -1,0 +1,57 @@
+date,description,amount,external_id,source_file,source_row,source_amount
+2026-09-01,Apple.Com/Bill,-69.90,nubank-323ad21a8b4466c079f49de4,Nubank_2026-10-05.csv,42,69.90
+2026-09-03,Mp *Melimais,-9.90,nubank-48d90001d5d1bfac871ecee8,Nubank_2026-10-05.csv,41,9.90
+2026-09-04,Apple.Com/Bill,-104.90,nubank-9f3b89535e6b20db44e88da9,Nubank_2026-10-05.csv,40,104.90
+2026-09-06,IOF de volta de Linkedin P3083371183,1.26,nubank-20fcfc7af44818969bc4afc4,Nubank_2026-10-05.csv,37,-1.26
+2026-09-06,Linkedin P3083371183,-36.23,nubank-33ea734e46ee2e786cf588b7,Nubank_2026-10-05.csv,38,36.23
+2026-09-06,IOF de 'Linkedin P3083371183',-1.26,nubank-3284c851ed7ba3e5b42da19c,Nubank_2026-10-05.csv,39,1.26
+2026-09-13,Apple.Com/Bill,-66.90,nubank-c451ab9384df5aa043291524,Nubank_2026-10-05.csv,36,66.90
+2026-09-15,Uber Uber *Trip Help.U,-35.99,nubank-14c9c21ba23de05392818ad1,Nubank_2026-10-05.csv,34,35.99
+2026-09-15,Uber Uber *Trip Help.U,-37.97,nubank-272fc4a08de0aea343db48d6,Nubank_2026-10-05.csv,35,37.97
+2026-09-16,Uber Uber *Trip Help.U,-15.98,nubank-debd88564124bfb5c8eb0f19,Nubank_2026-10-05.csv,27,15.98
+2026-09-16,Ifd*Riyemi Salim Mahmo,-38.48,nubank-a3f645e99a2790ca2fc7d4f4,Nubank_2026-10-05.csv,28,38.48
+2026-09-16,Ifd*Dph Bar e Restaura,-71.99,nubank-4b7b328f33c1afb94fb334dd,Nubank_2026-10-05.csv,29,71.99
+2026-09-16,Uber Uber *Trip Help.U,-15.98,nubank-f183deb2dfd11142c80da425,Nubank_2026-10-05.csv,30,15.98
+2026-09-16,Ifd*Maria Dirce Stalia,-9.39,nubank-3fe3bac01958d7f2dbbc6aa2,Nubank_2026-10-05.csv,31,9.39
+2026-09-16,Uber Uber *Trip Help.U,-46.97,nubank-3fc216ed7b2634f1081cd5f5,Nubank_2026-10-05.csv,32,46.97
+2026-09-16,Uber Uber *Trip Help.U,-56.93,nubank-76ec06e4dd2e835c2dfcb659,Nubank_2026-10-05.csv,33,56.93
+2026-09-17,Uber Uber *Trip Help.U,-49.94,nubank-4866aec9e5094a51c093a911,Nubank_2026-10-05.csv,22,49.94
+2026-09-17,Ifd*Mrl Bus Comercio D,-50.99,nubank-b8dcf683a592ffe7da2e9353,Nubank_2026-10-05.csv,23,50.99
+2026-09-17,Ifd*Riyemi Salim Mahmo,-59.78,nubank-b4a39d03caaed7cd4272b6c7,Nubank_2026-10-05.csv,24,59.78
+2026-09-17,Uber Uber *Trip Help.U,-43.94,nubank-245d9014ffdb443d1c6175cb,Nubank_2026-10-05.csv,25,43.94
+2026-09-17,Uber Uber *Trip Help.U,-50.00,nubank-655172b7ba65eafab6dd766c,Nubank_2026-10-05.csv,26,50.00
+2026-09-18,Uber Uber *Trip Help.U,-33.96,nubank-d114dcb088372bed20d750af,Nubank_2026-10-05.csv,20,33.96
+2026-09-18,Uber Uber *Trip Help.U,-69.34,nubank-72f79cb3dde7928e379db178,Nubank_2026-10-05.csv,21,69.34
+2026-09-19,Uber Uber *Trip Help.U,-20.83,nubank-cba258f6389944626eb7b9cd,Nubank_2026-10-05.csv,18,20.83
+2026-09-19,Uber Uber *Trip Help.U,-96.94,nubank-25d33e4dc3f404963fbc9784,Nubank_2026-10-05.csv,19,96.94
+2026-09-20,Uber Uber *Trip Help.U,-38.97,nubank-9c5bacf765844d726a91c324,Nubank_2026-10-05.csv,14,38.97
+2026-09-20,Uber Uber *Trip Help.U,-29.97,nubank-ae97113507a9cbb0b84b077d,Nubank_2026-10-05.csv,15,29.97
+2026-09-20,Uber Uber *Trip Help.U,-52.36,nubank-872d9e967b9d7599c086eadb,Nubank_2026-10-05.csv,16,52.36
+2026-09-20,Uber Uber *Trip Help.U,-30.95,nubank-83ff6b56a4a6d8e881d3d056,Nubank_2026-10-05.csv,17,30.95
+2026-09-21,Uber Uber *Trip Help.U,-67.96,nubank-1c8eb8a0e8142041a3703e45,Nubank_2026-10-05.csv,10,67.96
+2026-09-21,Ifd*Fm88 Comercio de A,-125.80,nubank-0f674d84710b4761eef54c84,Nubank_2026-10-05.csv,11,125.80
+2026-09-21,Ifd*Thiko Refeicoes,-51.56,nubank-a767cdfdc23fc7c304975210,Nubank_2026-10-05.csv,12,51.56
+2026-09-21,Uber Uber *Trip Help.U,-72.94,nubank-bfecc02be93165744ee66558,Nubank_2026-10-05.csv,13,72.94
+2026-09-22,IOF de volta de Busuu.Com,0.99,nubank-635daf647f312cca8ee4d609,Nubank_2026-10-05.csv,6,-0.99
+2026-09-22,Supermercado Sao Joao,-112.53,nubank-54b8c34daa11fa180d9f3774,Nubank_2026-10-05.csv,7,112.53
+2026-09-22,Uber Uber *Trip Help.U,-15.95,nubank-d17968fef840fd7387069634,Nubank_2026-10-05.csv,8,15.95
+2026-09-22,Ifd*Ifood Club,-7.95,nubank-6e2973df98ecc8caabbe78dc,Nubank_2026-10-05.csv,9,7.95
+2026-09-23,IOF de 'Busuu.Com',-0.99,nubank-494d0fa8f2608ae470b309c1,Nubank_2026-10-05.csv,4,0.99
+2026-09-23,Busuu.Com,-28.44,nubank-3b08e573dbd4c6651604bcf1,Nubank_2026-10-05.csv,5,28.44
+2026-09-24,Apple.Com/Bill,-99.90,nubank-003fad2b536e838488a01f1d,Nubank_2026-10-05.csv,3,99.90
+2026-09-25,Clarotvmais *Newstack,-74.90,nubank-c9b82f82409308e25d53aa07,Nubank_2026-10-05.csv,2,74.90
+2026-09-28,Pagamento recebido,1903.41,nubank-8d6923a2322a8e2c5c555e1b,Nubank_2026-11-05.csv,61,-1903.41
+2026-09-29,Uber Uber *Trip Help.U,-38.94,nubank-8c1eca5bf29b914d7fabcafa,Nubank_2026-11-05.csv,55,38.94
+2026-09-29,Uber Uber *Trip Help.U,-29.99,nubank-806c81272a8ba722c3b1160d,Nubank_2026-11-05.csv,56,29.99
+2026-09-29,Uber Uber *Trip Help.U,-51.99,nubank-8c6a194753821d43c8e98d30,Nubank_2026-11-05.csv,57,51.99
+2026-09-29,Uber Uber *Trip Help.U,-32.93,nubank-fb91c2e858ccc9ae7092c65f,Nubank_2026-11-05.csv,58,32.93
+2026-09-29,Uber Uber *Trip Help.U,-25.95,nubank-2a2e009fa3315c5d81a11b3d,Nubank_2026-11-05.csv,59,25.95
+2026-09-29,Uber Uber *Trip Help.U,-35.95,nubank-e37029d04f18b7924e526b30,Nubank_2026-11-05.csv,60,35.95
+2026-09-30,IOF de volta de Preply,1.94,nubank-ba960b81eb956a452309e4ce,Nubank_2026-11-05.csv,47,-1.94
+2026-09-30,Preply,-55.65,nubank-e7fe855e4360589abd29264d,Nubank_2026-11-05.csv,48,55.65
+2026-09-30,Preply,-88.07,nubank-d68c5493fbbd478296bce4d7,Nubank_2026-11-05.csv,49,88.07
+2026-09-30,IOF de 'Preply',-1.94,nubank-d7f9107e0aebb4a5decbc7a7,Nubank_2026-11-05.csv,50,1.94
+2026-09-30,IOF de 'Preply',-3.08,nubank-cc9ab91753706fdf9266a881,Nubank_2026-11-05.csv,51,3.08
+2026-09-30,Ifd*Pmc Produtos Alime,-92.49,nubank-69552e2cce88e77d01708568,Nubank_2026-11-05.csv,52,92.49
+2026-09-30,Uber Uber *Trip Help.U,-16.94,nubank-3939236f7cc1476621054189,Nubank_2026-11-05.csv,53,16.94
+2026-09-30,IOF de volta de Preply,3.08,nubank-2af1a578ead6dfb45c664624,Nubank_2026-11-05.csv,54,-3.08

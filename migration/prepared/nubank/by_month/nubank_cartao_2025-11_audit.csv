@@ -1,0 +1,25 @@
+date,description,amount,external_id,source_file,source_row,source_amount
+2025-11-28,Gitkraken Software,-123.99,nubank-c44823d36dcf8f6b5f2b63cc,Nubank_2026-01-05.csv,65,123.99
+2025-11-28,Dcifre - Parcela 2/12,-169.00,nubank-88a5b94580409f51545ca0cf,Nubank_2026-01-05.csv,66,169.00
+2025-11-28,Vindi *Liderdamatilha - Parcela 4/5,-70.36,nubank-d3465304076e6000616c9147,Nubank_2026-01-05.csv,67,70.36
+2025-11-28,Mercadopago *11produt - Parcela 6/12,-71.70,nubank-63a4d449d05c3d3b1601b6e4,Nubank_2026-01-05.csv,68,71.70
+2025-11-28,Mercadopago *2produto - Parcela 5/9,-23.92,nubank-9010e0dfc91c39799628e5de,Nubank_2026-01-05.csv,69,23.92
+2025-11-28,Mercadolivre*Mercadol,-254.15,nubank-4edb917f97784027b2dc00a1,Nubank_2026-01-05.csv,70,254.15
+2025-11-28,Ebn *Cambly - Parcela 12/12,-125.33,nubank-9bf6d5f713836a52f531de30,Nubank_2026-01-05.csv,71,125.33
+2025-11-28,Mercadolivre*Ebazarco - Parcela 10/10,-52.62,nubank-3e81658d28c550d148df9333,Nubank_2026-01-05.csv,72,52.62
+2025-11-28,Amazon Marketplace - Parcela 5/6,-34.87,nubank-bdf17571bfc9cc13dd23f3bb,Nubank_2026-01-05.csv,73,34.87
+2025-11-28,Produtos Globo - Parcela 8/12,-39.90,nubank-adca3038f19e7dd53720bd97,Nubank_2026-01-05.csv,74,39.90
+2025-11-28,Mercadolivre*Farmacia - Parcela 3/3,-38.29,nubank-fc4338e0a42862c3c96678c4,Nubank_2026-01-05.csv,75,38.29
+2025-11-28,Hotel Fazenda Recanto - Parcela 3/6,-336.07,nubank-b9d48d789df5fd75d7a98595,Nubank_2026-01-05.csv,76,336.07
+2025-11-28,IOF de 'Gitkraken Software',-4.33,nubank-5b044aae4a5d453f90e34fe7,Nubank_2026-01-05.csv,77,4.33
+2025-11-28,Amazon Marketplace - Parcela 5/7,-50.59,nubank-405e158480ed1f17549c23bc,Nubank_2026-01-05.csv,78,50.59
+2025-11-28,Pagamento recebido,9233.16,nubank-0dae5f94bedc1e6682810b67,Nubank_2026-01-05.csv,79,-9233.16
+2025-11-28,Yelumseg Parc10,-216.69,nubank-b88a01cd863ab6d53461850c,Nubank_2026-01-05.csv,80,216.69
+2025-11-29,Drogaria Nova Formula,-40.80,nubank-95dccce3cfa26d605a8120e9,Nubank_2026-01-05.csv,60,40.80
+2025-11-29,Mp *Padariemporio,-13.95,nubank-9d79ed5d43b5dc716c93427b,Nubank_2026-01-05.csv,61,13.95
+2025-11-29,Amazon Servicos de Var,-19.90,nubank-eae63cc1701a10b7c78f28f4,Nubank_2026-01-05.csv,62,19.90
+2025-11-29,Ajuste a crédito,4.33,nubank-c6cc48323862051db4c27df2,Nubank_2026-01-05.csv,63,-4.33
+2025-11-29,Churros da Praca,-32.00,nubank-3f7fcca6cd2be5f75bce9935,Nubank_2026-01-05.csv,64,32.00
+2025-11-30,Posto Sumare,-164.07,nubank-ea9a59ad947d6fb65cafce0b,Nubank_2026-01-05.csv,57,164.07
+2025-11-30,Sucocom,-22.75,nubank-2e604fb769c1f8e0c139270b,Nubank_2026-01-05.csv,58,22.75
+2025-11-30,Muffato Aracatuba,-427.69,nubank-c5308597a61e8d9307042cf1,Nubank_2026-01-05.csv,59,427.69

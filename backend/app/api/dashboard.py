@@ -13,6 +13,16 @@ from app.services import dashboard_service
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
 
 
+def _tracking_month(month: Optional[date], start: Optional[date]) -> Optional[date]:
+    """Prevent dashboard period selectors from opening before the tracking start."""
+    if not start:
+        return month
+    floor = start.replace(day=1)
+    if month is None or month < floor:
+        return floor
+    return month
+
+
 @router.get("/summary", response_model=DashboardSummary)
 async def get_summary(
     month: Optional[date] = Query(None),
@@ -22,6 +32,8 @@ async def get_summary(
     ctx: WorkspaceContext = Depends(current_workspace),
     session: AsyncSession = Depends(get_async_session),
 ):
+    month = _tracking_month(month, ctx.workspace.tracking_start_date)
+    balance_date = max(balance_date, ctx.workspace.tracking_start_date) if balance_date and ctx.workspace.tracking_start_date else balance_date
     return await dashboard_service.get_summary(
         session, ctx.workspace.id, ctx.user_id, month, balance_date, account_ids,
         asset_group_ids,
@@ -35,6 +47,7 @@ async def get_spending_by_category(
     ctx: WorkspaceContext = Depends(current_workspace),
     session: AsyncSession = Depends(get_async_session),
 ):
+    month = _tracking_month(month, ctx.workspace.tracking_start_date)
     return await dashboard_service.get_spending_by_category(
         session, ctx.workspace.id, ctx.user_id, month, account_ids
     )
@@ -61,6 +74,7 @@ async def get_balance_history(
     session: AsyncSession = Depends(get_async_session),
 ) -> BalanceHistory:
     try:
+        month = _tracking_month(month, ctx.workspace.tracking_start_date)
         return await dashboard_service.get_balance_history(
             session, ctx.workspace.id, ctx.user_id, month, account_ids, comparison_months
         )

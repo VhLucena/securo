@@ -222,8 +222,9 @@ export default function AssetsPage() {
   const [walletFormName, setWalletFormName] = useState('')
   const [walletFormColor, setWalletFormColor] = useState('#0EA5E9')
   const [deletingWalletId, setDeletingWalletId] = useState<string | null>(null)
-  // Collapsed wallet IDs — default is expanded (empty set), user can collapse manually
-  const [collapsedWallets, setCollapsedWallets] = useState<Set<string>>(new Set())
+  // Expanded wallet IDs — wallets start collapsed to keep the portfolio view
+  // compact; the user can expand individual wallets for the current session.
+  const [expandedWallets, setExpandedWallets] = useState<Set<string>>(new Set())
   // Asset being moved to a wallet (null = no picker open)
   const [movingAsset, setMovingAsset] = useState<Asset | null>(null)
 
@@ -971,7 +972,7 @@ export default function AssetsPage() {
   const ungroupedAssets = assetsByGroup.get(null) ?? []
 
   function toggleWalletCollapse(id: string) {
-    setCollapsedWallets(prev => {
+    setExpandedWallets(prev => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)
@@ -1004,7 +1005,7 @@ export default function AssetsPage() {
   }
 
   function renderWalletSection(wallet: AssetGroup, walletAssets: Asset[]) {
-    const isCollapsed = collapsedWallets.has(wallet.id)
+    const isCollapsed = !expandedWallets.has(wallet.id)
     const isSynced = wallet.source !== 'manual'
     // Sum in the user's primary currency. Fall back to the wallet's own
     // rollup if the per-asset sum is empty (rollup already excludes

@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import TYPE_CHECKING, Literal, Optional, get_args
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, String, UniqueConstraint
@@ -71,6 +71,9 @@ class Workspace(Base):
     # means "follow the application timezone", which is what every workspace
     # did before the column existed. See `core.app_clock`.
     timezone: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    # First date included in normal financial tracking views. Historical rows
+    # remain stored and can still be queried explicitly.
+    tracking_start_date: Mapped[Optional[date]] = mapped_column(nullable=True)
     # Where this workspace operates fiscally. Selects the jurisdiction pack
     # that names and validates fiscal documents, and the axis any future
     # threshold or tax date keys on.

@@ -516,8 +516,19 @@ async def import_orders(
                 wallet=wallet_name,
             ))
 
+    # Broker exports often contain a perfectly valid position and its price,
+    # but the public quote provider may not know the symbol (Brazilian funds,
+    # Tesouro Direto, private funds, and provider-specific codes are common
+    # examples).  A CSV with an explicit currency is a priced broker snapshot,
+    # so it is safe to import as a manually-valued holding instead of dropping
+    # the position merely because Yahoo cannot resolve the ticker.
+    broker_priced = {
+        o.ticker for o in ordered
+        if o.ticker not in holdings and o.currency
+    }
     missing_tickers = sorted({t for t in tickers if t not in holdings})
-    resolvable = await resolve_tickers(missing_tickers, market_provider=market_provider) if missing_tickers else {}
+    quote_candidates = [t for t in missing_tickers if t not in broker_priced]
+    resolvable = await resolve_tickers(quote_candidates, market_provider=market_provider) if quote_candidates else {}
 
     errors: list[AssetImportRowError] = []
     accepted: list[AssetOrderImport] = []
@@ -531,7 +542,11 @@ async def import_orders(
     }
 
     for order in ordered:
-        if order.ticker not in holdings and not resolvable.get(order.ticker, False):
+        if (
+            order.ticker not in holdings
+            and not resolvable.get(order.ticker, False)
+            and order.ticker not in broker_priced
+        ):
             errors.append(AssetImportRowError(row=order.row, reason='unknown_ticker', ticker=order.ticker))
             continue
 
@@ -583,7 +598,8 @@ async def import_orders(
     quotes = {}
     if to_create:
         provider = market_provider or get_market_price_provider()
-        quotes = await provider.get_quotes(to_create)
+        quote_tickers = [ticker for ticker in to_create if ticker not in broker_priced]
+        quotes = await provider.get_quotes(quote_tickers) if quote_tickers else {}
 
     touched: dict[str, Asset] = {}
     written = 0
@@ -591,30 +607,48 @@ async def import_orders(
         asset = holdings.get(order.ticker)
         if asset is None:
             quote = quotes.get(order.ticker)
-            if quote is None:
+            if quote is None and order.ticker not in broker_priced:
                 # Resolvable a moment ago in the batch check, gone now. Report
                 # it rather than inventing a holding with no price.
                 errors.append(AssetImportRowError(row=order.row, reason='unknown_ticker', ticker=order.ticker))
                 continue
-            asset = Asset(
-                user_id=user_id,
-                workspace_id=workspace_id,
-                name=order.name or quote.name or order.ticker,
-                type=asset_transaction_service._type_from_quote(quote.quote_type),
-                # The quote's currency wins, exactly as when a holding is
-                # created by hand: a file that reports an American stock in
-                # BRL would otherwise label the holding BRL while its price
-                # feed keeps returning USD, and the portfolio total drifts.
-                currency=quote.currency,
-                valuation_method='market_price',
-                group_id=group_id,
-                ticker=order.ticker,
-                ticker_exchange=quote.exchange,
-                last_price=Decimal(str(quote.price)),
-                last_price_at=datetime.now(timezone.utc),
-                logo_url=quote.logo_url,
-                source='yfinance',
-            )
+            if quote is None:
+                # Preserve a broker-supplied snapshot when the market provider
+                # has no symbol for it.  It remains editable/manual-valued and
+                # can be refreshed later if a quote mapping is added.
+                asset = Asset(
+                    user_id=user_id,
+                    workspace_id=workspace_id,
+                    name=order.name or order.ticker,
+                    type='investment',
+                    currency=(order.currency or 'BRL').upper(),
+                    valuation_method='manual',
+                    group_id=group_id,
+                    ticker=order.ticker,
+                    last_price=order.price,
+                    last_price_at=datetime.now(timezone.utc),
+                    source='import',
+                )
+            else:
+                asset = Asset(
+                    user_id=user_id,
+                    workspace_id=workspace_id,
+                    name=order.name or quote.name or order.ticker,
+                    type=asset_transaction_service._type_from_quote(quote.quote_type),
+                    # The quote's currency wins, exactly as when a holding is
+                    # created by hand: a file that reports an American stock in
+                    # BRL would otherwise label the holding BRL while its price
+                    # feed keeps returning USD, and the portfolio total drifts.
+                    currency=quote.currency,
+                    valuation_method='market_price',
+                    group_id=group_id,
+                    ticker=order.ticker,
+                    ticker_exchange=quote.exchange,
+                    last_price=Decimal(str(quote.price)),
+                    last_price_at=datetime.now(timezone.utc),
+                    logo_url=quote.logo_url,
+                    source='yfinance',
+                )
             session.add(asset)
             await session.flush()
             holdings[order.ticker] = asset

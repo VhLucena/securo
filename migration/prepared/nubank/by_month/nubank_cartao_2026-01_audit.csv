@@ -1,0 +1,133 @@
+date,description,amount,external_id,source_file,source_row,source_amount
+2026-01-01,Apple.Com/Bill,-69.90,nubank-3c597e6b86a8564a969da98e,Nubank_2026-02-05.csv,122,69.90
+2026-01-01,Mp *Padariemporio,-34.00,nubank-06aff4c0e1a19dac00cf60af,Nubank_2026-02-05.csv,123,34.00
+2026-01-03,Migo Telecom*Fat,-109.90,nubank-be41552b7c5d18c970fc811e,Nubank_2026-02-05.csv,114,109.90
+2026-01-03,Mercadolivre*Grupovoke,-32.98,nubank-eb6e10a627695d44680f6e31,Nubank_2026-02-05.csv,115,32.98
+2026-01-03,Mercadolivre*Mercadol,-134.99,nubank-b1711191e51494237bf1a366,Nubank_2026-02-05.csv,116,134.99
+2026-01-03,Petz Aracatuba,-84.99,nubank-02682665be4b797ade8577ed,Nubank_2026-02-05.csv,117,84.99
+2026-01-03,Donnaoliva,-243.10,nubank-e2c6dd0c4fd8c6f8ba59f281,Nubank_2026-02-05.csv,118,243.10
+2026-01-03,Mercadolivre*Mercadol,-209.76,nubank-7f4f8cba6b934a1f6536deee,Nubank_2026-02-05.csv,119,209.76
+2026-01-03,Mercadolivre*Mercadol,-209.76,nubank-8c3da9ca9a4243e2c8d7c9b3,Nubank_2026-02-05.csv,120,209.76
+2026-01-03,Drogaria Nova Formula,-19.89,nubank-90094431ff5adc683f2b6d28,Nubank_2026-02-05.csv,121,19.89
+2026-01-04,Jim.Com* 33991792 Die,-22.20,nubank-61cf6a4d4bf3744b6b20aeab,Nubank_2026-02-05.csv,109,22.20
+2026-01-04,Netflix.Com,-20.90,nubank-819308d4d9cb0fc68d4185a9,Nubank_2026-02-05.csv,110,20.90
+2026-01-04,Geisla Cambolete,-12.40,nubank-062a57dad7712e4ec8e6f037,Nubank_2026-02-05.csv,111,12.40
+2026-01-04,Supermercado Sao Joao,-160.46,nubank-dc7da6957b13ec7a1835ac72,Nubank_2026-02-05.csv,112,160.46
+2026-01-04,Apple.Com/Bill,-99.90,nubank-6a636c0dc07438ebf499de66,Nubank_2026-02-05.csv,113,99.90
+2026-01-05,Pagamento recebido,209.85,nubank-1634ea2361d944bf4f92d460,Nubank_2026-02-05.csv,108,-209.85
+2026-01-06,Mp *Loteriasonline2h7,-9.50,nubank-6be65197230ec16cbe062de7,Nubank_2026-02-05.csv,104,9.50
+2026-01-06,Mercadolivre*Mercadol,-39.53,nubank-9dfe2b488182f35639096ef6,Nubank_2026-02-05.csv,105,39.53
+2026-01-06,Mp *Padariemporio,-9.62,nubank-19cd4fcd897ec57ba49d1231,Nubank_2026-02-05.csv,106,9.62
+2026-01-06,Posto Sumare,-166.08,nubank-e953920bdc52cd65ca1d32ed,Nubank_2026-02-05.csv,107,166.08
+2026-01-07,Mercadolivre*Mercadol,-283.00,nubank-63bb9f669f79ed12264ba56d,Nubank_2026-02-05.csv,100,283.00
+2026-01-07,Ifd*Ifood Club,-5.95,nubank-a614674745125e1885076b0b,Nubank_2026-02-05.csv,101,5.95
+2026-01-07,Mercadolivre*Grupovoke,-32.98,nubank-5e5aaa150be0c69d67caaec2,Nubank_2026-02-05.csv,102,32.98
+2026-01-07,Mercadolivre*Mercadol,-32.99,nubank-8ab918a3d0ee2410ee3f238c,Nubank_2026-02-05.csv,103,32.99
+2026-01-08,Pagamento*Camvet Centr,-150.00,nubank-99042d8fbe30bbc822b6a597,Nubank_2026-02-05.csv,95,150.00
+2026-01-08,Petz Aracatuba,-161.95,nubank-8abdfdd7f82646802ffedca8,Nubank_2026-02-05.csv,96,161.95
+2026-01-08,Iate Plaza Hotel,-1272.35,nubank-00689b2b3b8d2158a02ef1c0,Nubank_2026-02-05.csv,97,1272.35
+2026-01-08,Mp *Loteriasonline7s1,-72.00,nubank-6182145df7ebc21cc7dba4da,Nubank_2026-02-05.csv,98,72.00
+2026-01-08,Fabiocesarde,-48.00,nubank-9962d53b6321f10e31171c06,Nubank_2026-02-05.csv,99,48.00
+2026-01-09,Katiacristina,-8.00,nubank-6a80db96278f6eb204ec9790,Nubank_2026-02-05.csv,93,8.00
+2026-01-09,Mp *Padariemporio,-14.60,nubank-f5f22b737360203dee99b940,Nubank_2026-02-05.csv,94,14.60
+2026-01-10,Mp *Padariemporio,-7.20,nubank-6675710ece97e4d3831151ee,Nubank_2026-02-05.csv,90,7.20
+2026-01-10,Claro Tv Mais,-74.90,nubank-e450bf1b56cab7e2dab49696,Nubank_2026-02-05.csv,91,74.90
+2026-01-10,Glaucio Aparecido Camp,-23.00,nubank-9c9e6bdabf9f11264d8bae65,Nubank_2026-02-05.csv,92,23.00
+2026-01-11,Qsq Ph Guarulhos 0t02l,-133.11,nubank-70bcf2780a23937c6148487f,Nubank_2026-02-05.csv,84,133.11
+2026-01-11,Posto Monte Carlo Igua,-77.50,nubank-e1cc047e019caa3a0e5dd905,Nubank_2026-02-05.csv,85,77.50
+2026-01-11,Pagamento recebido,2337.15,nubank-70151662569953dbc54331a7,Nubank_2026-02-05.csv,86,-2337.15
+2026-01-11,Mp *Padariemporio,-16.70,nubank-2ffebb296736347df876fd69,Nubank_2026-02-05.csv,87,16.70
+2026-01-11,Supermercado Sao Joao,-103.87,nubank-bf0cd75749cef95d74461225,Nubank_2026-02-05.csv,88,103.87
+2026-01-11,Posto Sumare,-108.02,nubank-937d57c5b6de82c18be03b49,Nubank_2026-02-05.csv,89,108.02
+2026-01-12,Bikefortaleza,-5.00,nubank-775d26070cd73d302041babe,Nubank_2026-02-05.csv,76,5.00
+2026-01-12,Vendbox,-4.00,nubank-d66da711bf84e97ca337bfea,Nubank_2026-02-05.csv,77,4.00
+2026-01-12,Pallatare Restaurante,-70.00,nubank-402d6044f56db37a4844eb41,Nubank_2026-02-05.csv,78,70.00
+2026-01-12,Iate Plaza Hotel,-1161.37,nubank-a10b2310476931ed0acc2d1a,Nubank_2026-02-05.csv,79,1161.37
+2026-01-12,Vendbox,-3.93,nubank-a8acd90b2ad6fbcc564c6a4b,Nubank_2026-02-05.csv,80,3.93
+2026-01-12,Bikefortaleza,-5.00,nubank-c5b25cece3ab785f34b3982f,Nubank_2026-02-05.csv,81,5.00
+2026-01-12,Yello Sucos & Lanches,-53.00,nubank-51bc912193f5f54f103c79a0,Nubank_2026-02-05.csv,82,53.00
+2026-01-12,Bikefortaleza,-5.00,nubank-e50427f108f22d9af1f6f5ed,Nubank_2026-02-05.csv,83,5.00
+2026-01-13,My Blue Hotel,-5200.00,nubank-774578664bb8804327957808,Nubank_2026-02-05.csv,68,5200.00
+2026-01-13,Idealizei Festas,-30.00,nubank-6448775e0d0e4b07af2c60e0,Nubank_2026-02-05.csv,69,30.00
+2026-01-13,Supermercado Sao Joao,-23.56,nubank-ddfdd8de9d5f62e60290185a,Nubank_2026-02-05.csv,70,23.56
+2026-01-13,Atacado do Vale Comerc,-2.99,nubank-cf91ad9010c2eec90ba3519b,Nubank_2026-02-05.csv,71,2.99
+2026-01-13,Apple.Com/Bill,-66.90,nubank-217648bea22993045266f19f,Nubank_2026-02-05.csv,72,66.90
+2026-01-13,Prefeitura Municipal,-166.00,nubank-626331a9c90037825bd581e4,Nubank_2026-02-05.csv,73,166.00
+2026-01-13,Gelato e Grano Jeri,-44.00,nubank-891aad08b1c497bfd57aad57,Nubank_2026-02-05.csv,74,44.00
+2026-01-13,Amelinha Doces e Tal,-467.30,nubank-fa2dc32d580ae64a8820487b,Nubank_2026-02-05.csv,75,467.30
+2026-01-14,Alchymist Beach Club,-54.50,nubank-b391ac2ffb5fbcb42dc812da,Nubank_2026-02-05.csv,62,54.50
+2026-01-14,Alchymist Beach Club,-300.00,nubank-779c0d48e605ec727ae22d2f,Nubank_2026-02-05.csv,63,300.00
+2026-01-14,Lagun Servicos e Entre,-543.40,nubank-dcc0b1b0aba413ef2084c30d,Nubank_2026-02-05.csv,64,543.40
+2026-01-14,Lagun Beach Sv,-180.00,nubank-f89726a659bd2c724828dc44,Nubank_2026-02-05.csv,65,180.00
+2026-01-14,Santa Conveniencia,-26.00,nubank-2a0d8f7bd0309ca9d7036315,Nubank_2026-02-05.csv,66,26.00
+2026-01-14,Milkmoo,-24.00,nubank-e7937e1352d92be86aae7fda,Nubank_2026-02-05.csv,67,24.00
+2026-01-15,Atacado do Vale Comerc,-6.94,nubank-3cdd4dbd1e2dffd58b27cd5b,Nubank_2026-02-05.csv,56,6.94
+2026-01-15,Luiscarlosdacunha,-20.00,nubank-5e6d2462dc61e5459f813c10,Nubank_2026-02-05.csv,57,20.00
+2026-01-15,Mp *Fvscarperfume,-288.00,nubank-7c617745dc0f5e33dfcafd6f,Nubank_2026-02-05.csv,58,288.00
+2026-01-15,Iate Plaza Hotel,-1287.07,nubank-03e588a4b7466bf8b9252f74,Nubank_2026-02-05.csv,59,1287.07
+2026-01-15,Gelato e Grano Jeri,-36.00,nubank-b0b5112c2690fa0570146b7b,Nubank_2026-02-05.csv,60,36.00
+2026-01-15,Mercadolivre*2produtos,-234.30,nubank-660eb7d7983d017a953ecc4f,Nubank_2026-02-05.csv,61,234.30
+2026-01-16,Paulo S Teixeira,-228.00,nubank-18c25cdd08db73bc874052d6,Nubank_2026-02-05.csv,52,228.00
+2026-01-16,Lasa,-93.79,nubank-c6928801131a88323701ed74,Nubank_2026-02-05.csv,53,93.79
+2026-01-16,Casafelizjeri,-296.00,nubank-4bd6f509a2b1768980aaf8fd,Nubank_2026-02-05.csv,54,296.00
+2026-01-16,Jerimescla,-18.00,nubank-27def9019992f4a0cf705938,Nubank_2026-02-05.csv,55,18.00
+2026-01-17,Jam Estacionamento,-630.30,nubank-b3956ad093d6b308ddd53f2f,Nubank_2026-02-05.csv,47,630.30
+2026-01-17,Jam Estacionamento,-140.00,nubank-d86bb0c7f48bb74db6840bde,Nubank_2026-02-05.csv,48,140.00
+2026-01-17,Gelato e Grano Jeri,-20.00,nubank-07edea0725cc79737f59d399,Nubank_2026-02-05.csv,49,20.00
+2026-01-17,Lasa,-66.82,nubank-a5788883667722943e0295be,Nubank_2026-02-05.csv,50,66.82
+2026-01-17,Luiscarlosdacunha,-20.00,nubank-1e29a76208b34d7708b7bc22,Nubank_2026-02-05.csv,51,20.00
+2026-01-18,Vendbox,-10.90,nubank-4d0edd67c1a244e85f0e1a33,Nubank_2026-02-05.csv,39,10.90
+2026-01-18,Vendbox,-5.36,nubank-6b12cc26e6c761acf4c2e7ab,Nubank_2026-02-05.csv,40,5.36
+2026-01-18,Rr Empresa de Turismo,-20.00,nubank-fa66cc43026a36fae7d25f14,Nubank_2026-02-05.csv,41,20.00
+2026-01-18,Churrascaria 2 Irmaos,-226.00,nubank-3ed62726eada24486953e6ed,Nubank_2026-02-05.csv,42,226.00
+2026-01-18,Uber Uber *Trip Help.U,-21.94,nubank-fbd0187435284b663de5964b,Nubank_2026-02-05.csv,43,21.94
+2026-01-18,Uber Uber *Trip Help.U,-18.91,nubank-1bb2afdec561af90e3ebe593,Nubank_2026-02-05.csv,44,18.91
+2026-01-18,The Walt Disney Compan,-66.90,nubank-146010c5f4c3490a6a8ebbca,Nubank_2026-02-05.csv,45,66.90
+2026-01-18,Jericoacoara,-148.00,nubank-df1a1593c50d3564f7ecb192,Nubank_2026-02-05.csv,46,148.00
+2026-01-19,Posto Sumare,-139.89,nubank-caa35a3dd5dd356a1eb04466,Nubank_2026-02-05.csv,32,139.89
+2026-01-19,Zul Tag 1v941z,-66.59,nubank-58b7d9192d45aef4799d6c74,Nubank_2026-02-05.csv,33,66.59
+2026-01-19,Supermercado Sao Joao,-24.34,nubank-1d44212e02b102be27ba523e,Nubank_2026-02-05.csv,34,24.34
+2026-01-19,Pagamento recebido,4000.00,nubank-30a715d7b1044435671dadf4,Nubank_2026-02-05.csv,35,-4000.00
+2026-01-19,Mercadolivre*Davidson,-43.56,nubank-39441ba6182c037b952f0d23,Nubank_2026-02-05.csv,36,43.56
+2026-01-19,Undefined,-360.00,nubank-f2969184373a6165853f2b73,Nubank_2026-02-05.csv,37,360.00
+2026-01-19,Uber Uber *Trip Help.U,-16.26,nubank-feb114c197152ff217dd6220,Nubank_2026-02-05.csv,38,16.26
+2026-01-20,Mercado*Mercadolivre,-209.71,nubank-42fe3e56ee0d8cd4cc17e316,Nubank_2026-02-05.csv,31,209.71
+2026-01-21,Supermercado Sao Joao,-164.83,nubank-863eef544e189d6cca0717e8,Nubank_2026-02-05.csv,26,164.83
+2026-01-21,Mp *Padariemporio,-5.45,nubank-209333f2b22a64d08814ba35,Nubank_2026-02-05.csv,27,5.45
+2026-01-21,Mercadolivre*Mgcameras,-383.00,nubank-ca38d7938c0d65125e26361f,Nubank_2026-02-05.csv,28,383.00
+2026-01-21,Posto Sumare,-164.00,nubank-0c9ba8a02ef8b34151160fdc,Nubank_2026-02-05.csv,29,164.00
+2026-01-21,Bus Servicos*Clickbus,-481.63,nubank-f822d51473c84af08665e0c1,Nubank_2026-02-05.csv,30,481.63
+2026-01-22,Lanches Alameda Qualit,-26.10,nubank-0e282f9aad92350698d8e782,Nubank_2026-02-05.csv,17,26.10
+2026-01-22,Aliexpress,-221.31,nubank-82ff3332403b1b17fcd69fba,Nubank_2026-02-05.csv,18,221.31
+2026-01-22,00053 Sh Metro Tatuap,-179.80,nubank-6c80a7e14919e170b075eb71,Nubank_2026-02-05.csv,19,179.80
+2026-01-22,Ice 4u Gelateria,-12.50,nubank-d38d97d0927b1ce1d768567c,Nubank_2026-02-05.csv,20,12.50
+2026-01-22,Cacau Show,-12.90,nubank-76d32166845c1dcf6e42bd90,Nubank_2026-02-05.csv,21,12.90
+2026-01-22,00053 Sh Metro Tatuap,-69.90,nubank-9bd94243a2909edb7504e368,Nubank_2026-02-05.csv,22,69.90
+2026-01-22,Rodo Stop,-29.90,nubank-d5697fe2d3f283de167d6259,Nubank_2026-02-05.csv,23,29.90
+2026-01-22,Cacau Show,-27.95,nubank-8f5e5d778183621e7d4f4331,Nubank_2026-02-05.csv,24,27.95
+2026-01-22,Mania de Grelhados,-29.90,nubank-877ab1801f1e297b6e2f1185,Nubank_2026-02-05.csv,25,29.90
+2026-01-24,Mercadolivre*Kingapple,-34.31,nubank-5290ef5b71b7a907651b8053,Nubank_2026-02-05.csv,15,34.31
+2026-01-24,Facebk *U5j67b5m52,-14.35,nubank-16e752d81a0a0a5a05685cb3,Nubank_2026-02-05.csv,16,14.35
+2026-01-25,Facebk *B6ht4crl52,-15.43,nubank-7b23858adc2188ab1f1337fc,Nubank_2026-02-05.csv,13,15.43
+2026-01-25,C de F Rodrigues Queij,-101.00,nubank-adc47f919ac015bdfd4a0af6,Nubank_2026-02-05.csv,14,101.00
+2026-01-26,Jim.Com* 33991792 Die,-18.04,nubank-d0af73e28587c02cd3572eec,Nubank_2026-02-05.csv,9,18.04
+2026-01-26,Apple.Com/Bill,-99.90,nubank-252b5bf8324553909ebb2546,Nubank_2026-02-05.csv,10,99.90
+2026-01-26,Facebk *Zetdhbvl52,-14.79,nubank-3da5bd559d0dc66179bcc921,Nubank_2026-02-05.csv,11,14.79
+2026-01-26,Apple.Com/Bill,-29.90,nubank-6772528cc9c0478cfdf6aaf3,Nubank_2026-02-05.csv,12,29.90
+2026-01-27,Facebk *Qssg2bhl52,-17.09,nubank-15c18069922c52606d9e9593,Nubank_2026-02-05.csv,7,17.09
+2026-01-27,Br1*Domdigital - Parcela 1/3,-125.00,nubank-489a02ecef9f4f010afbf688,Nubank_2026-02-05.csv,8,125.00
+2026-01-28,Assb Comercio Varejis,-9.98,nubank-fee485aba4a9d8c3445744cf,Nubank_2026-02-05.csv,2,9.98
+2026-01-28,Posto Sumare,-100.00,nubank-a889a625d798f138579c10b7,Nubank_2026-02-05.csv,3,100.00
+2026-01-28,Posto Sumare,-180.81,nubank-d68a4f49b00f0ffd875b9734,Nubank_2026-02-05.csv,4,180.81
+2026-01-28,Yelumseg Parc12,-216.72,nubank-1cd0b7cacd10748ca66d0e33,Nubank_2026-02-05.csv,5,216.72
+2026-01-28,Fabiocesarde,-87.00,nubank-4c3300d667247b91d229f11d,Nubank_2026-02-05.csv,6,87.00
+2026-01-29,Dcifre - Parcela 4/12,-169.00,nubank-a2f5bacfd0aa5e475a70e21b,Nubank_2026-03-05.csv,100,169.00
+2026-01-29,Mercadopago *11produt - Parcela 8/12,-71.70,nubank-ee8573ba511f2342e9dd149c,Nubank_2026-03-05.csv,101,71.70
+2026-01-29,Mercadopago *2produto - Parcela 7/9,-23.92,nubank-bad9fc19ecdde1181cb169a1,Nubank_2026-03-05.csv,102,23.92
+2026-01-29,Produtos Globo - Parcela 10/12,-39.90,nubank-e818a4b942b4fe2f6a3ccbe2,Nubank_2026-03-05.csv,103,39.90
+2026-01-29,Amazon Marketplace - Parcela 7/7,-50.59,nubank-fc3a4d997c397bce0470dd96,Nubank_2026-03-05.csv,104,50.59
+2026-01-29,Br1*Domdigital - Parcela 2/3,-125.00,nubank-96021710691ad4600bcb46f5,Nubank_2026-03-05.csv,105,125.00
+2026-01-29,Hotel Fazenda Recanto - Parcela 5/6,-336.07,nubank-ccf52d5ba702dd2e6e14bdbe,Nubank_2026-03-05.csv,106,336.07
+2026-01-30,Mp *Padariemporio,-10.35,nubank-2fafb03e2273647a36644183,Nubank_2026-03-05.csv,98,10.35
+2026-01-30,Supermercado Sao Joao,-107.13,nubank-0ac671a034a0a18088963591,Nubank_2026-03-05.csv,99,107.13
+2026-01-31,Pagamento recebido,14943.85,nubank-b1926221132d393193ca3fb5,Nubank_2026-03-05.csv,97,-14943.85

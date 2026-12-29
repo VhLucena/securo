@@ -1,0 +1,34 @@
+ticker*,date*,quantity*,price*,fee,kind,currency,notes
+PSSA3,2026-12-24,1000,24.20,0,buy,BRL,XP position as of 2026-12-24; average cost
+SAPR11,2026-12-24,1100,18.91,0,buy,BRL,XP position as of 2026-12-24; average cost
+FLRY3,2026-12-24,1500,18.96,0,buy,BRL,XP position as of 2026-12-24; average cost
+EQTL3,2026-12-24,900,26.07,0,buy,BRL,XP position as of 2026-12-24; average cost
+WEGE3,2026-12-24,600,34.48,0,buy,BRL,XP position as of 2026-12-24; average cost
+BBAS3,2026-12-24,1200,14.39,0,buy,BRL,XP position as of 2026-12-24; average cost
+EZTC3,2026-12-24,1780,18.71,0,buy,BRL,XP position as of 2026-12-24; average cost
+EGIE3,2026-12-24,600,28.69,0,buy,BRL,XP position as of 2026-12-24; average cost
+ITUB3,2026-12-24,300,36.22,0,buy,BRL,XP position as of 2026-12-24; average cost
+AUAU3,2026-12-24,2500,14.35,0,buy,BRL,XP position as of 2026-12-24; average cost; formerly PETZ3
+MOVI3,2026-12-24,1700,11.94,0,buy,BRL,XP position as of 2026-12-24; average cost
+LJQQ3,2026-12-24,6000,10.14,0,buy,BRL,XP position as of 2026-12-24; average cost
+VIVT3,2026-12-24,160,20.24,0,buy,BRL,XP position as of 2026-12-24; average cost
+VAMO3,2026-12-24,1000,10.84,0,buy,BRL,XP position as of 2026-12-24; average cost
+BRCO11,2026-12-24,272,108.84,0,buy,BRL,XP position as of 2026-12-24; average cost
+HGRE11,2026-12-24,198,145.90,0,buy,BRL,XP position as of 2026-12-24; average cost
+XPML11,2026-12-24,240,114.83,0,buy,BRL,XP position as of 2026-12-24; average cost
+KNRI11,2026-12-24,131,153.76,0,buy,BRL,XP position as of 2026-12-24; average cost
+XPLG11,2026-12-24,224,115.39,0,buy,BRL,XP position as of 2026-12-24; average cost
+PORD11,2026-12-24,2480,9.18,0,buy,BRL,XP position as of 2026-12-24; average cost
+HGLG11,2026-12-24,125,166.91,0,buy,BRL,XP position as of 2026-12-24; average cost
+HGBS11,2026-12-24,1000,19.93,0,buy,BRL,XP position as of 2026-12-24; average cost
+VISC11,2026-12-24,170,104.93,0,buy,BRL,XP position as of 2026-12-24; average cost
+HGRU11,2026-12-24,140,119.27,0,buy,BRL,XP position as of 2026-12-24; average cost
+RECR11,2026-12-24,300,95.59,0,buy,BRL,XP position as of 2026-12-24; average cost
+BRCR11,2026-12-24,380,71.85,0,buy,BRL,XP position as of 2026-12-24; average cost
+PVBI11,2026-12-24,226,92.15,0,buy,BRL,XP position as of 2026-12-24; average cost
+VRTA11,2026-12-24,216,103.86,0,buy,BRL,XP position as of 2026-12-24; average cost
+CNES11,2026-12-24,380,7.74,0,buy,BRL,XP position as of 2026-12-24; average cost
+LFT-MAR-2029,2026-12-24,9.57,13179.25,0,buy,BRL,XP position as of 2026-12-24; valor aplicado por quantidade
+LFT-MAR-2031,2026-12-24,0.12,17711.92,0,buy,BRL,XP position as of 2026-12-24; valor aplicado por quantidade
+NTNB-PRINC-MAI-2029,2026-12-24,4.06,3447.14,0,buy,BRL,XP position as of 2026-12-24; valor aplicado por quantidade
+NTNB-PRINC-AGO-2040,2026-12-24,5.92,1691.68,0,buy,BRL,XP position as of 2026-12-24; valor aplicado por quantidade

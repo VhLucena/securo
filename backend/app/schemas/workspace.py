@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -19,6 +19,7 @@ class WorkspaceRead(BaseModel):
     # The workspace's own calendar, or None to follow the application
     # timezone. See `core.app_clock`.
     timezone: Optional[str] = None
+    tracking_start_date: Optional[date] = None
     # Where the workspace operates fiscally. Never the UI language: see
     # `models.workspace.Workspace.tax_jurisdiction`.
     tax_jurisdiction: Optional[str] = None
@@ -68,6 +69,7 @@ class WorkspaceUpdate(BaseModel):
     # An IANA name to keep this workspace's calendar in, or null to follow
     # the application timezone again. Validated by the route.
     timezone: Optional[str] = Field(default=None, max_length=64)
+    tracking_start_date: Optional[date] = None
     # Editable, unlike `kind`: a business relocates, and every workspace that
     # existed before jurisdictions did needs a way to say where it files.
     tax_jurisdiction: Optional[str] = Field(default=None, max_length=10)

@@ -59,6 +59,7 @@ export interface Workspace {
   /** The calendar this workspace keeps its books in, or null to follow the
    *  application timezone. */
   timezone: string | null
+  tracking_start_date: string | null
   /** Where the workspace files. Selects the fiscal document pack; never the
    *  interface language. */
   tax_jurisdiction: string | null

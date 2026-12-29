@@ -103,6 +103,11 @@ async def get_data_range(
     min_date, max_date = await report_service.get_report_data_range(
         session, ctx.workspace.id
     )
+    if ctx.workspace.tracking_start_date:
+        if min_date and min_date < ctx.workspace.tracking_start_date:
+            min_date = ctx.workspace.tracking_start_date
+        if max_date and max_date < ctx.workspace.tracking_start_date:
+            max_date = None
     return ReportDataRange(
         min_date=min_date.isoformat() if min_date else None,
         max_date=max_date.isoformat() if max_date else None,

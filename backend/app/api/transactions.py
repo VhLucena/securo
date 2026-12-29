@@ -188,6 +188,11 @@ async def list_transactions(
     ctx: WorkspaceContext = Depends(current_workspace),
     session: AsyncSession = Depends(get_async_session),
 ):
+    # Keep historical imports stored, but outside the normal tracking period.
+    if ctx.workspace.tracking_start_date and (
+        from_date is None or from_date < ctx.workspace.tracking_start_date
+    ):
+        from_date = ctx.workspace.tracking_start_date
     accounting_mode = await get_credit_card_accounting_mode(session)
     transactions, total, summary = await transaction_service.get_transactions(
         session, ctx.workspace.id, ctx.user_id,
