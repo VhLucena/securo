@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { getAccountLabel, getAccountName, sortAccountsByAbsoluteBalance, sumAccountBalances } from '@/lib/account-utils'
+import { getAccountLabel, getAccountName, sortAccountsByAbsoluteBalance } from '@/lib/account-utils'
 import { currentMonth, shiftMonth, monthLastDay, monthLabel, monthRange } from '@/lib/month-utils'
 import { useTranslation } from 'react-i18next'
 import { useDisplayLocale, useDateLocale } from '@/hooks/use-display-locale'
@@ -490,10 +490,6 @@ export default function DashboardPage() {
   const monthVariation = lastCurrentPoint?.current ?? 0
 
   const primaryCurrency = summary?.primary_currency ?? userCurrency
-  const totalBalance = summary?.total_balance_primary ?? Object.values(summary?.total_balance ?? {}).reduce((a, b) => a + Number(b), 0)
-  const projectedBalance = summary?.projected_balance_primary ?? Object.values(summary?.projected_balance ?? {}).reduce((a, b) => a + Number(b), 0)
-  const hasProjectedBalance = Math.abs(projectedBalance - totalBalance) >= 0.01
-  const assetsValue = summary?.assets_value_primary ?? Object.values(summary?.assets_value ?? {}).reduce((a, b) => a + b, 0)
 
   // Available balance: checking/savings accounts only — what's actually
   // spendable today, as opposed to `totalBalance` (net worth: accounts +
@@ -517,18 +513,6 @@ export default function DashboardPage() {
   // While accounts are loading or failed to load, treat their balance
   // components as unavailable rather than silently rendering zero.
   const accountsUnavailable = accountsLoading || accountsError
-  const creditCardBalance = sumAccountBalances((accountsList ?? [])
-    .filter((a) => (activeAccountIds ? activeAccountIds.includes(a.id) : true) && a.type === 'credit_card'))
-  const loanBalance = (accountsList ?? [])
-    .filter((a) => (activeAccountIds ? activeAccountIds.includes(a.id) : true) && a.type === 'loan')
-    .reduce((sum, a) => sum + Number(a.balance_primary ?? a.current_balance), 0)
-  // Net worth's "Available balance" breakdown row: every account that is not
-  // a card or loan (unlike the headline `availableBalance`, which is
-  // checking/savings only), so with the card and loan rows it reconciles with
-  // `totalBalance` — which sums all account types.
-  const nonCardAccountsBalance = (accountsList ?? [])
-    .filter((a) => (activeAccountIds ? activeAccountIds.includes(a.id) : true) && a.type !== 'credit_card' && a.type !== 'loan')
-    .reduce((sum, a) => sum + Number(a.balance_primary ?? a.current_balance), 0)
 
   // Savings rate & projection
   const income = Number(summary?.monthly_income_primary ?? summary?.monthly_income ?? 0)
@@ -906,75 +890,6 @@ export default function DashboardPage() {
               </>
             )}
           </button>
-
-          {/* Net worth */}
-          <div className="relative min-w-0 before:content-[''] before:hidden sm:before:block before:absolute before:-left-2.5 before:top-1.5 before:bottom-1.5 before:w-px before:bg-border">
-            <p className="text-xs font-medium text-muted-foreground mb-1 min-h-[16px] flex items-center gap-1">
-              {t('dashboard.netWorth')}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors text-[9px] font-bold leading-none"
-                  >
-                    i
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent className="w-56">
-                  <p>{t('dashboard.netWorthTooltip')}</p>
-                  <div className="mt-1.5 pt-1.5 border-t border-background/20 space-y-0.5">
-                    <div className="flex justify-between gap-3">
-                      <span>{t('dashboard.availableBalance')}</span>
-                      <span>{mask(formatCurrency(nonCardAccountsBalance, primaryCurrency, locale))}</span>
-                    </div>
-                    {assetsValue > 0 && (
-                      <div className="flex justify-between gap-3">
-                        <span>{t('dashboard.assetsValue')}</span>
-                        <span>{mask(formatCurrency(assetsValue, primaryCurrency, locale))}</span>
-                      </div>
-                    )}
-                    {creditCardBalance !== 0 && (
-                      <div className="flex justify-between gap-3">
-                        <span>{t('dashboard.creditCardBalance')}</span>
-                        <span>{mask(formatCurrency(creditCardBalance, primaryCurrency, locale))}</span>
-                      </div>
-                    )}
-                    {loanBalance !== 0 && (
-                      <div className="flex justify-between gap-3">
-                        <span>{t('dashboard.loanBalance')}</span>
-                        <span>{mask(formatCurrency(loanBalance, primaryCurrency, locale))}</span>
-                      </div>
-                    )}
-                    {hasProjectedBalance && (
-                      <div className="flex justify-between gap-3">
-                        <span>{t('dashboard.projectedBalance')}</span>
-                        <span>{mask(formatCurrency(projectedBalance, primaryCurrency, locale))}</span>
-                      </div>
-                    )}
-                  </div>
-                </TooltipContent>
-              </Tooltip>
-            </p>
-            {/* Net worth stays neutral so the secondary row does not out-shout
-                the headline above it. It is the larger number here; colouring
-                it too pulled the eye away from available balance. */}
-            {summaryLoading || accountsUnavailable ? (
-              <Skeleton className="h-6 w-24" />
-            ) : (
-              <>
-                <p className={`text-lg sm:text-xl font-bold tabular-nums ${totalBalance < 0 ? 'text-rose-500' : 'text-foreground'}`}>
-                  {mask(formatCurrency(totalBalance, primaryCurrency, locale))}
-                </p>
-                {/* Visible text, not a hover title, so touch users can read it. */}
-                {summary?.fx_fallback === true && (
-                  <p className="mt-1 flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
-                    <AlertCircle size={14} className="mt-0.5 shrink-0" />
-                    <span>{t('transactions.fxFallbackBanner')}</span>
-                  </p>
-                )}
-              </>
-            )}
-          </div>
 
           {/* Savings rate */}
           <div className="relative min-w-0 before:content-[''] before:hidden sm:before:block before:absolute before:-left-2.5 before:top-1.5 before:bottom-1.5 before:w-px before:bg-border">
