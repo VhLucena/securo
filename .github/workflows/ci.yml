@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, home-lab-deploy]
   pull_request:
-    branches: [main]
+    branches: [main, home-lab-deploy]
 
 # Only superseded PR runs are cancelled; every main push is validated.
 concurrency:
