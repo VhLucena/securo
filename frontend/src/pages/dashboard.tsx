@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useDisplayLocale, useDateLocale } from '@/hooks/use-display-locale'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
-import { dashboard, transactions, budgets, categories as categoriesApi, categoryGroups as categoryGroupsApi, accounts as accountsApi, goals as goalsApi, groups as groupsApi, payees as payeesApi, rules as rulesApi } from '@/lib/api'
+import { dashboard, transactions, budgets, categories as categoriesApi, categoryGroups as categoryGroupsApi, accounts as accountsApi, connections, goals as goalsApi, groups as groupsApi, payees as payeesApi, rules as rulesApi } from '@/lib/api'
 import { invalidateFinancialQueries } from '@/lib/invalidate-queries'
 import { toast } from 'sonner'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -39,7 +39,7 @@ import {
   DefaultTooltipContent,
   ResponsiveContainer,
 } from 'recharts'
-import { CalendarIcon, ChevronDown, Clock, Paperclip, Target, ArrowUpDown, HelpCircle, EyeClosed, AlertCircle } from 'lucide-react'
+import { CalendarIcon, ChevronDown, Clock, Paperclip, Target, ArrowUpDown, HelpCircle, EyeClosed, AlertCircle, RefreshCw } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ICON_MAP } from '@/lib/category-icons'
 import { PageHeader } from '@/components/page-header'
@@ -70,6 +70,21 @@ function parseHashtags(notes: string | null): string[] {
   if (!notes) return []
   const matches = notes.match(/#[\w\u00C0-\u017E-]+/g)
   return matches ?? []
+}
+
+function formatSyncAge(lastSyncAt: string | null, locale: string): string {
+  if (!lastSyncAt) return 'never'
+  const ageMinutes = Math.max(0, Math.floor((Date.now() - new Date(lastSyncAt).getTime()) / 60000))
+  if (ageMinutes < 1) return 'just now'
+  if (ageMinutes < 60) return `${ageMinutes}m ago`
+  if (ageMinutes < 24 * 60) return `${Math.floor(ageMinutes / 60)}h ago`
+  return new Date(lastSyncAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })
+}
+
+function syncAgeClass(lastSyncAt: string | null): string {
+  if (!lastSyncAt) return 'text-rose-500'
+  const ageHours = (Date.now() - new Date(lastSyncAt).getTime()) / 3_600_000
+  return ageHours >= 6 ? 'text-rose-500' : ageHours >= 2 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
 }
 
 const MONTH_REGEX = /^\d{4}-\d{2}$/
@@ -222,6 +237,42 @@ export default function DashboardPage() {
   // data — skip the account-only cards so they render empty instead of
   // silently falling back to "all accounts".
   const noAccounts = activeAccountIds !== null && activeAccountIds.length === 0
+
+  const { data: bankConnections } = useQuery({
+    queryKey: ['connections'],
+    queryFn: connections.list,
+    staleTime: 60_000,
+  })
+
+  const activeBankConnections = (bankConnections ?? []).filter((connection) => connection.status === 'active')
+  const syncReference = activeBankConnections
+    .map((connection) => connection.last_sync_at)
+    .filter((value): value is string => !!value)
+    .sort()[0] ?? null
+
+  const syncBanksMutation = useMutation({
+    mutationFn: async () => {
+      const results = []
+      // Keep provider refreshes sequential: some institutions throttle parallel
+      // requests, and each manual Pluggy sync may take up to 90 seconds.
+      for (const connection of activeBankConnections) {
+        results.push(await connections.sync(connection.id))
+      }
+      return results
+    },
+    onSuccess: (results) => {
+      invalidateFinancialQueries(queryClient)
+      queryClient.invalidateQueries({ queryKey: ['connections'] })
+      const limited = results.filter((result) => result.sync_outcome === 'rate_limited').length
+      toast[limited > 0 ? 'warning' : 'success'](
+        limited > 0 ? t('dashboard.bankSyncRateLimited') : t('dashboard.bankSyncDone'),
+      )
+    },
+    onError: () => {
+      queryClient.invalidateQueries({ queryKey: ['connections'] })
+      toast.error(t('dashboard.bankSyncError'))
+    },
+  })
 
   const { data: comparisonMonthOptions, isLoading: comparisonMonthsLoading } = useQuery({
     queryKey: ['dashboard', 'balance-history-months', activeAccountIds],
@@ -763,6 +814,17 @@ export default function DashboardPage() {
               onRefresh={() => queryClient.refetchQueries({ type: 'active' })}
               refreshing={summaryFetching}
             />
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => syncBanksMutation.mutate()}
+              disabled={syncBanksMutation.isPending || activeBankConnections.length === 0}
+              title={t('dashboard.syncBanks')}
+            >
+              <RefreshCw size={15} className={syncBanksMutation.isPending ? 'animate-spin' : ''} />
+              <span className="hidden sm:inline">{t('dashboard.syncBanks')}</span>
+            </Button>
           </div>
         }
       />
@@ -821,6 +883,26 @@ export default function DashboardPage() {
                     )
                   })}
                 </div>
+              )}
+              {activeBankConnections.length > 0 && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="flex items-center gap-1.5 mt-3 text-xs cursor-help">
+                      <span className={`size-2 rounded-full ${syncAgeClass(syncReference).replace('text-', 'bg-')}`} />
+                      <span className="text-muted-foreground">{t('dashboard.bankSyncStatus')}</span>
+                      <span className={`font-medium ${syncAgeClass(syncReference)}`}>
+                        {formatSyncAge(syncReference, dateLocale)}
+                      </span>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="space-y-1">
+                    {activeBankConnections.map((connection) => (
+                      <p key={connection.id}>
+                        {connection.display_name || connection.provider}: {formatSyncAge(connection.last_sync_at, dateLocale)}
+                      </p>
+                    ))}
+                  </TooltipContent>
+                </Tooltip>
               )}
               {/* Net of pending group shares — show only when meaningfully
                   nonzero so users without groups see the same UI as before. */}
