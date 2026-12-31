@@ -1,0 +1,33 @@
+name: Deploy home lab
+
+on:
+  push:
+    branches: [home-lab]
+  workflow_dispatch:
+
+concurrency:
+  group: home-lab-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Proxmox VM
+    runs-on: [self-hosted, Linux, home-lab]
+
+    steps:
+      - name: Update the deployed checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /home/vini/securo
+          git fetch origin home-lab
+          git switch home-lab
+          git pull --ff-only origin home-lab
+
+      - name: Build and restart Securo
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /home/vini/securo
+          docker compose up -d --build
+          docker compose ps
