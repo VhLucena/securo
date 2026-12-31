@@ -2,8 +2,8 @@ name: Backup home lab database
 
 on:
   schedule:
-    # 03:15 in São Paulo (UTC-03).
-    - cron: "15 6 * * *"
+    # 22:00 in Brasília (UTC-03).
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:

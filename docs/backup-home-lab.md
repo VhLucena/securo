@@ -11,7 +11,7 @@ self-hosted `home-lab` runner and always reads the deployed checkout at
 
 ## Automatic backup
 
-The scheduled run starts at 03:15 in São Paulo. It can also be started manually
+The scheduled run starts at 22:00 in Brasília. It can also be started manually
 from the GitHub Actions page with **Run workflow**.
 
 Each backup is named with its creation time, for example:
