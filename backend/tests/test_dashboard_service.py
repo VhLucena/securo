@@ -665,6 +665,25 @@ async def test_pending_categorization_matches_the_uncategorized_list(
 
 
 @pytest.mark.asyncio
+async def test_pending_categorization_respects_tracking_start_date(
+    session: AsyncSession, test_user, test_workspace
+):
+    """Historical uncategorized rows stay out of the dashboard counter."""
+    account = await _make_account(session, test_user.id, "Tracking Start")
+    today = date.today()
+    test_workspace.tracking_start_date = today
+
+    await _add_txn(session, test_user.id, account.id, 1000, "debit", today - timedelta(days=1))
+    await _add_txn(session, test_user.id, account.id, 100, "debit", today)
+    await session.commit()
+
+    summary = await get_summary(session, test_workspace.id, test_user.id)
+
+    assert summary.pending_categorization == 1
+    assert summary.pending_categorization_amount == pytest.approx(100.0)
+
+
+@pytest.mark.asyncio
 async def test_get_summary_with_specific_month(session: AsyncSession, test_user, test_workspace):
     """Summary uses the specified month."""
     account = await _make_account(session, test_user.id, "Month Test")

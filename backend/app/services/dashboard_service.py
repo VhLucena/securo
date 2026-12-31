@@ -14,6 +14,7 @@ from app.models.bank_connection import BankConnection
 from app.models.transaction import Transaction
 from app.models.category import Category
 from app.models.recurring_transaction import RecurringTransaction
+from app.models.workspace import Workspace
 from app.schemas.dashboard import DashboardSummary, SpendingByCategory, MonthlyTrend, ProjectedTransaction, DailyBalance, DailyBaseline, BalanceHistory
 from app.services._query_filters import (
     counts_as_user_pnl,
@@ -469,7 +470,10 @@ async def get_summary(
     # user's P/L. That is the same filter the uncategorized list behind the
     # counter uses (user_pnl_only), so ignored rows, rows excluded from P/L,
     # transfer pairs and settlement movements stay out of both. Opening
-    # balances are left out too.
+    # balances are left out too. Historical rows before the workspace
+    # tracking start are hidden from the uncategorized list and must stay out
+    # of this counter as well.
+    workspace = await session.get(Workspace, workspace_id)
     pending_cat_filters = [
         Transaction.workspace_id == workspace_id,
         Transaction.category_id.is_(None),
@@ -477,6 +481,10 @@ async def get_summary(
         counts_as_user_pnl(),
         *acct_filter,
     ]
+    if workspace and workspace.tracking_start_date:
+        pending_cat_filters.append(
+            Transaction.date >= workspace.tracking_start_date
+        )
     pending_categorization_result = await session.execute(
         select(
             func.count(),
