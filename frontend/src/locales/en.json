@@ -819,7 +819,7 @@
     "greetingAfternoon": "Good afternoon",
     "greetingEvening": "Good evening",
     "availableBalance": "Available balance",
-    "bankSyncStatus": "Bank data updated",
+    "bankSyncStatus": "Bank data updated at",
     "syncBanks": "Sync banks",
     "bankSyncDone": "Bank synchronization completed",
     "bankSyncRateLimited": "Some banks limited the synchronization request",

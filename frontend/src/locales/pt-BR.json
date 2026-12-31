@@ -821,7 +821,7 @@
     "greetingAfternoon": "Boa tarde",
     "greetingEvening": "Boa noite",
     "availableBalance": "Saldo disponível em contas",
-    "bankSyncStatus": "Dados bancários atualizados",
+    "bankSyncStatus": "Dados bancários atualizados em",
     "syncBanks": "Sincronizar bancos",
     "bankSyncDone": "Sincronização bancária concluída",
     "bankSyncRateLimited": "Alguns bancos limitaram a sincronização",

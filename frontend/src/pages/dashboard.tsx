@@ -72,19 +72,16 @@ function parseHashtags(notes: string | null): string[] {
   return matches ?? []
 }
 
-function formatSyncAge(lastSyncAt: string | null, locale: string): string {
-  if (!lastSyncAt) return 'never'
-  const ageMinutes = Math.max(0, Math.floor((Date.now() - new Date(lastSyncAt).getTime()) / 60000))
-  if (ageMinutes < 1) return 'just now'
-  if (ageMinutes < 60) return `${ageMinutes}m ago`
-  if (ageMinutes < 24 * 60) return `${Math.floor(ageMinutes / 60)}h ago`
-  return new Date(lastSyncAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })
-}
-
 function syncAgeClass(lastSyncAt: string | null): string {
   if (!lastSyncAt) return 'text-rose-500'
   const ageHours = (Date.now() - new Date(lastSyncAt).getTime()) / 3_600_000
   return ageHours >= 6 ? 'text-rose-500' : ageHours >= 2 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
+}
+
+function formatSyncTimestamp(lastSyncAt: string | null, locale: string): string {
+  return lastSyncAt
+    ? new Date(lastSyncAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'medium' })
+    : '—'
 }
 
 const MONTH_REGEX = /^\d{4}-\d{2}$/
@@ -885,24 +882,13 @@ export default function DashboardPage() {
                 </div>
               )}
               {activeBankConnections.length > 0 && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div className="flex items-center gap-1.5 mt-3 text-xs cursor-help">
-                      <span className={`size-2 rounded-full ${syncAgeClass(syncReference).replace('text-', 'bg-')}`} />
-                      <span className="text-muted-foreground">{t('dashboard.bankSyncStatus')}</span>
-                      <span className={`font-medium ${syncAgeClass(syncReference)}`}>
-                        {formatSyncAge(syncReference, dateLocale)}
-                      </span>
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent className="space-y-1">
-                    {activeBankConnections.map((connection) => (
-                      <p key={connection.id}>
-                        {connection.display_name || connection.provider}: {formatSyncAge(connection.last_sync_at, dateLocale)}
-                      </p>
-                    ))}
-                  </TooltipContent>
-                </Tooltip>
+                <div className="flex items-center gap-1.5 mt-3 text-xs">
+                  <span className={`size-2 rounded-full ${syncAgeClass(syncReference).replace('text-', 'bg-')}`} />
+                  <span className="text-muted-foreground">{t('dashboard.bankSyncStatus')}</span>
+                  <span className={`font-medium ${syncAgeClass(syncReference)}`}>
+                    {formatSyncTimestamp(syncReference, dateLocale)}
+                  </span>
+                </div>
               )}
               {/* Net of pending group shares — show only when meaningfully
                   nonzero so users without groups see the same UI as before. */}
