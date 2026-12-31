@@ -56,6 +56,7 @@ import { usePrivacyMode } from '@/hooks/use-privacy-mode'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useAuth } from '@/contexts/auth-context'
 import { useCollectionFilter } from '@/contexts/collection-filter-context'
+import { useWorkspace } from '@/contexts/workspace-context'
 import { resolveDateFnsLocale } from '@/lib/date-fns-locale'
 import type { Rule, Transaction } from '@/types'
 import { formatCompactCurrency, formatCurrency } from '@/lib/format'
@@ -115,6 +116,7 @@ export default function DashboardPage() {
   const { mask, privacyMode, MASK } = usePrivacyMode()
   const isMobile = useIsMobile()
   const { user } = useAuth()
+  const { current: workspace } = useWorkspace()
   const userCurrency = user?.preferences?.currency_display ?? 'USD'
   const displayName = user?.preferences?.display_name || ''
   const locale = useDisplayLocale()
@@ -137,6 +139,7 @@ export default function DashboardPage() {
     searchParams.get('view') === 'calendar' ? 'calendar' : 'list'
   ))
   const [calendarSelectedDate, setCalendarSelectedDate] = useState<string>(() => searchParams.get('day') ?? '')
+  const trackingStartMonth = workspace?.tracking_start_date?.slice(0, MONTH_STRING_LENGTH) ?? null
 
   const prevSearchRef = useRef<string | null>(null)
   const searchParamsRef = useRef(searchParams)
@@ -158,6 +161,17 @@ export default function DashboardPage() {
     setTxViewMode(searchParams.get('view') === 'calendar' ? 'calendar' : 'list')
     setCalendarSelectedDate(searchParams.get('day') ?? '')
   }, [searchParams])
+
+  useEffect(() => {
+    if (!trackingStartMonth || selectedMonth >= trackingStartMonth) return
+
+    setSelectedMonth(trackingStartMonth)
+    const params = new URLSearchParams(searchParamsRef.current.toString())
+    params.set('month', trackingStartMonth)
+    params.delete('from')
+    params.delete('to')
+    setSearchParams(params, { replace: true })
+  }, [selectedMonth, setSearchParams, trackingStartMonth])
 
   // Sync selectedMonth and the transactions view back to URL
   useEffect(() => {
