@@ -19,6 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git config --global --add safe.directory /home/vini/securo
           cd /home/vini/securo
           git fetch origin home-lab
           git switch home-lab
