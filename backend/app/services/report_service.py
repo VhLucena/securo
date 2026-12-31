@@ -15,6 +15,7 @@ from app.models.asset_value import AssetValue
 from app.models.transaction import Transaction
 from app.models.category import Category
 from app.models.user import User
+from app.models.workspace import Workspace
 from app.services._query_filters import (
     counts_as_pnl,
     counts_as_user_pnl,
@@ -90,6 +91,25 @@ def _report_start_date(
 
     start = date(today.year, today.month, 1) - timedelta(days=months * 30)
     return start.replace(day=1)
+
+
+async def _apply_tracking_start(
+    session: AsyncSession,
+    workspace_id: uuid.UUID,
+    start: date,
+    end: date,
+) -> tuple[date, date]:
+    """Keep normal reports inside the workspace's tracking window.
+
+    Historical transactions remain available for explicit data work, but they
+    must not leak into the normal Analytics views after the workspace chooses
+    a new tracking start date.
+    """
+    workspace = await session.get(Workspace, workspace_id)
+    tracking_start = workspace.tracking_start_date if workspace else None
+    if tracking_start and start < tracking_start:
+        start = tracking_start
+    return start, end
 
 
 async def _asset_value_at(
@@ -375,6 +395,7 @@ async def get_net_worth_report(
         axis_end, months, period, financial_year_start_month=financial_year_start_month,
         start_date=start_date,
     )
+    start, axis_end = await _apply_tracking_start(session, workspace_id, start, axis_end)
 
     # Get user's primary currency
     user = await session.get(User, user_id)
@@ -505,6 +526,7 @@ async def get_income_expenses_report(
         financial_year_start_month=financial_year_start_month,
         start_date=start_date,
     )
+    start, axis_end = await _apply_tracking_start(session, workspace_id, start, axis_end)
 
     # Get user's primary currency + global reporting mode
     user = await session.get(User, user_id)
@@ -680,7 +702,13 @@ async def get_income_expenses_report(
 
     # Custom windows report only actuals, including when they end today.
     # Presets retain their existing full-month estimates.
-    include_forecasts = start_date is None and end_date is None
+    workspace = await session.get(Workspace, workspace_id)
+    tracking_start = workspace.tracking_start_date if workspace else None
+    include_forecasts = (
+        start_date is None
+        and end_date is None
+        and (tracking_start is None or axis_end >= tracking_start)
+    )
     forecast_map: dict[str, tuple[float, float]] = {}
 
     # Add recurring projections for each month in the range (consistent with dashboard)
@@ -1415,6 +1443,11 @@ async def get_cash_flow_report(
     chart_start = _add_months(first_of_month, -_PAST_HISTORY_MONTHS)
     end_month = _add_months(first_of_month, months)
     end = end_month.replace(day=calendar.monthrange(end_month.year, end_month.month)[1])
+
+    workspace = await session.get(Workspace, workspace_id)
+    tracking_start = workspace.tracking_start_date if workspace else None
+    if tracking_start and chart_start < tracking_start:
+        chart_start = tracking_start
 
     user = await session.get(User, user_id)
     primary_currency = user.primary_currency if user else get_settings().default_currency
