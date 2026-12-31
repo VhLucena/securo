@@ -39,7 +39,7 @@ import {
   DefaultTooltipContent,
   ResponsiveContainer,
 } from 'recharts'
-import { CheckCircle2, CalendarIcon, ChevronDown, Clock, Paperclip, Target, ArrowUpDown, HelpCircle, EyeClosed, AlertCircle } from 'lucide-react'
+import { CalendarIcon, ChevronDown, Clock, Paperclip, Target, ArrowUpDown, HelpCircle, EyeClosed, AlertCircle } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ICON_MAP } from '@/lib/category-icons'
 import { PageHeader } from '@/components/page-header'
@@ -916,8 +916,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Uncategorized banner */}
-      {!summaryLoading && (
-        uncategorizedCount > 0 ? (
+      {!summaryLoading && uncategorizedCount > 0 && (
           <button
             type="button"
             className="w-full flex items-center justify-between gap-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-lg px-4 py-2.5 mb-5 cursor-pointer hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors"
@@ -945,12 +944,6 @@ export default function DashboardPage() {
               {t('dashboard.categorizeNow')} &rarr;
             </span>
           </button>
-        ) : (
-          <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-lg px-4 py-2.5 mb-5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span className="text-sm text-emerald-900 dark:text-emerald-200">{t('dashboard.allCategorized')}</span>
-          </div>
-        )
       )}
 
       {/* Charts: Category Spending Bars + Balance Evolution */}
