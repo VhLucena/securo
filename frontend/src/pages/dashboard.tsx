@@ -535,7 +535,6 @@ export default function DashboardPage() {
   // have not posted yet are counted. Rendered only when it differs from the
   // realised figure, so a month with nothing pending stays quiet.
   const projectedIncome = Number(summary?.projected_income_primary ?? summary?.projected_income ?? income)
-  const projectedExpenses = Number(summary?.projected_expenses_primary ?? summary?.projected_expenses ?? expenses)
   const savingsRate = income > 0 ? ((income - expenses) / income) * 100 : 0
   const isCurrentMonth = selectedMonth === currentMonth()
   const daysElapsed = isCurrentMonth ? new Date().getDate() : monthLastDay(selectedMonth)
@@ -896,11 +895,6 @@ export default function DashboardPage() {
                 <p className="text-xl font-bold tabular-nums text-rose-500">
                   -{mask(formatCurrency(expenses, primaryCurrency, locale))}
                 </p>
-                {Math.abs(projectedExpenses - expenses) >= 0.01 && (
-                  <p className="text-xs text-muted-foreground tabular-nums mt-1">
-                    {t('dashboard.projectedExpenses')} {mask(formatCurrency(projectedExpenses, primaryCurrency, locale))}
-                  </p>
-                )}
               </>
             )}
           </button>
@@ -915,7 +909,6 @@ export default function DashboardPage() {
                 <p className={`text-xl font-bold tabular-nums ${savingsRateColor}`}>
                   {savingsRateDisplay}
                 </p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{t('dashboard.savingsRateCaption')}</p>
               </>
             )}
           </div>
