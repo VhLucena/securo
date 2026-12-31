@@ -1,0 +1,59 @@
+name: Backup home lab database
+
+on:
+  schedule:
+    # 03:15 in São Paulo (UTC-03).
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: home-lab-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Dump PostgreSQL and commit backup
+    runs-on: [self-hosted, Linux, home-lab]
+
+    steps:
+      - name: Dump the database and push it to home-lab
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          repo_dir=/home/vini/securo
+          cd "$repo_dir"
+          git config --global --add safe.directory "$repo_dir"
+
+          git fetch origin home-lab
+          git switch home-lab
+          git pull --ff-only origin home-lab
+
+          mkdir -p backups/database
+          timestamp="$(TZ=America/Sao_Paulo date +%Y-%m-%d-%H%M%S)"
+          dump_path="backups/database/securo-${timestamp}.sql.gz"
+          temp_path="${dump_path}.tmp"
+          trap 'rm -f "$temp_path"' EXIT
+
+          docker compose exec -T db sh -c \
+            'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump --username="$POSTGRES_USER" --dbname="$POSTGRES_DB" --clean --if-exists --no-owner --no-privileges' \
+            | gzip -9 > "$temp_path"
+
+          test -s "$temp_path"
+          mv "$temp_path" "$dump_path"
+
+          git add "$dump_path"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(backup): add database dump [skip ci]"
+          git -c http.extraheader="AUTHORIZATION: bearer ${GITHUB_TOKEN}" \
+            push origin HEAD:home-lab
